@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Tarea;
+use App\Models\User;
+
 use Illuminate\Http\Request;
 
 class TareaController extends Controller
@@ -20,7 +23,8 @@ class TareaController extends Controller
      */
     public function create()
     {
-        return view('tareas.create');
+       dd('Estoy en create');
+         
     }
 
     /**
