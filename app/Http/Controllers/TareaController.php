@@ -23,7 +23,7 @@ class TareaController extends Controller
      */
     public function create()
     {
-       dd('Estoy en create');
+        return view('tareas.create');
          
     }
 
@@ -55,7 +55,8 @@ class TareaController extends Controller
      */
     public function show(string $id)
     {
-        //
+         $tarea = Tarea::findOrFail($id);
+    return view('tareas.show', compact('tarea'));
     }
 
     /**
@@ -88,6 +89,12 @@ class TareaController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+    
+    {
+        $tarea = Tarea::findOrFail($id);
+    $tarea->delete();
+
+    return redirect()->route('tareas.index')->with('success', 'Tarea eliminada.');
+    }
     }
 }
